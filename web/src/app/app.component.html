@@ -1,0 +1,72 @@
+<div class="page">
+  <header class="hero">
+    <h1>Schema & Sitemap Validator</h1>
+    <p>One run, full SEO audit with schema + sitemap insights.</p>
+  </header>
+
+  <section class="card">
+    <div class="form-grid">
+      <div>
+        <label>Targets</label>
+        <textarea
+          [(ngModel)]="targets"
+          placeholder="jagran.com\nhttps://www.thedailyjagran.com/news-sitemap.xml\nhttps://www.thedailyjagran.com/world/example-article"
+        ></textarea>
+        <p class="hint">Enter one per line (domain, sitemap XML, or full page URL).</p>
+      </div>
+      <div>
+        <label>Max URLs per site</label>
+        <input type="number" [(ngModel)]="maxUrlsPerSite" min="1" max="500" />
+        <label class="checkbox">
+          <input type="checkbox" [(ngModel)]="showAllowedProperties" />
+          Show allowed schema.org nodes
+        </label>
+        <button (click)="runValidation()" [disabled]="loading">
+          {{ loading ? 'Running...' : 'Run Validation' }}
+        </button>
+        <p class="error" *ngIf="error">{{ error }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" *ngIf="summary">
+    <h2>Run Results</h2>
+    <div class="metrics">
+      <div class="metric">
+        <div class="label">Overall Score</div>
+        <div class="value">{{ summary.score }}/100</div>
+        <div class="sub">Grade: {{ summary.grade }}</div>
+      </div>
+      <div class="metric">
+        <div class="label">SEO Score</div>
+        <div class="value">{{ summary.seoScore }}/100</div>
+        <div class="sub">Grade: {{ summary.seoGrade }}</div>
+      </div>
+      <div class="metric">
+        <div class="label">Schema Score</div>
+        <div class="value">{{ summary.schemaScore }}/100</div>
+        <div class="sub">Grade: {{ summary.schemaGrade }}</div>
+      </div>
+      <div class="metric">
+        <div class="label">Indexable</div>
+        <div class="value">{{ summary.indexableUrls }}</div>
+        <div class="sub">URLs</div>
+      </div>
+      <div class="metric">
+        <div class="label">Blocked</div>
+        <div class="value">{{ summary.blockedUrls }}</div>
+        <div class="sub">URLs</div>
+      </div>
+      <div class="metric">
+        <div class="label">Uncertain</div>
+        <div class="value">{{ summary.uncertainUrls }}</div>
+        <div class="sub">URLs</div>
+      </div>
+    </div>
+
+    <div class="report" *ngIf="reportHtmlUrl">
+      <h3>Report Preview</h3>
+      <iframe [src]="reportHtmlUrl" title="Report Preview"></iframe>
+    </div>
+  </section>
+</div>
